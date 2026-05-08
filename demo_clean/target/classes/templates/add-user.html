@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Add User</title>
+</head>
+
+<body>
+
+<h2>Add User</h2>
+
+<form th:action="@{/adduser}" th:object="${user}" method="post">
+
+    <label for="name">Name</label>
+    <input type="text"
+           th:field="*{name}"
+           id="name"
+           placeholder="Name">
+
+    <!-- Message erreur -->
+    <span th:if="${#fields.hasErrors('name')}"
+          th:errors="*{name}"></span>
+
+    <br><br>
+
+    <label for="email">Email</label>
+    <input type="text"
+           th:field="*{email}"
+           id="email"
+           placeholder="Email">
+
+    <!-- Message erreur -->
+    <span th:if="${#fields.hasErrors('email')}"
+          th:errors="*{email}"></span>
+
+    <br><br>
+
+    <input type="submit" value="Add User">
+
+</form>
+
+<br>
+
+<a href="/">Back to List</a>
+
+</body>
+</html>
